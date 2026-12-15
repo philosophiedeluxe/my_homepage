@@ -1,0 +1,18 @@
+{
+  "id": "./",
+  "name": "Phil Kirchner · Softwareentwicklung",
+  "short_name": "Phil Kirchner",
+  "description": "Softwareentwicklung für Business-Anwendungen, Daten und echte Abläufe.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "display_override": ["standalone"],
+  "orientation": "any",
+  "background_color": "#100d1b",
+  "theme_color": "#100d1b",
+  "icons": [
+    { "src": "./image/pwa/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "./image/pwa/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "./image/pwa/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
