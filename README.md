@@ -42,7 +42,7 @@ Die Seite öffnet unter http://127.0.0.1:4173. Der Server lauscht standardmäßi
 
 Die Szene wird aus prozeduraler Geometrie gerendert. Knoten, Dendriten und Synapsen bilden ein gemeinsames Netz. Beim Scrollen verzweigt und verdichtet es sich abschnittsweise; Signale wandern entlang der Verbindungen. Scrollposition, Farbpalette und Überschriften teilen denselben gedämpften Fortschritt. Die lokale Seite benötigt keine Paketinstallation und keine externen Medien oder Schriftdateien.
 
-## Bewegung, Gestaltung und Leistung in v61.42
+## Bewegung, Gestaltung und Leistung in v61.43
 
 - Der Browser verarbeitet Scrollen und Anker nativ. Die gedämpfte Scrollposition steuert Kontur und Texteinblendung; die Scrollgeschwindigkeit bestimmt den Impuls im Netz. Beim Richtungswechsel bleibt der vorhandene Federverlauf erhalten. Bei schnellen Gesten ist der Abstand zum Inhalt auf 28 Pixel im mobilen Layout bis 720 Pixel Breite und 62 Pixel im Desktoplayout begrenzt.
 - Die 68 Desktop- und 48 Mobilstränge bleiben erhalten. Die Grundkurve verwendet 128 beziehungsweise 96 Schritte. An kritischen Bögen kommen zusätzliche Punkte hinzu. Nahezu gerade Segmente werden zum Zeichnen mit höchstens 0,2 CSS-Pixeln seitlicher Abweichung zusammengefasst.
@@ -56,6 +56,7 @@ Die Szene wird aus prozeduraler Geometrie gerendert. Knoten, Dendriten und Synap
 - Beim ersten Laden spreizt sich der desktopseitige Auslauf breiter über den freien Bereich. Die elliptischen Öffnungen um Textelemente sind fünf Prozent kleiner angelegt.
 - Die Verbindungspunkte der Überschriften bleiben direkt an deren letztem farbigen Textstück und rutschen nicht auf eine eigene Zeile.
 - Das Linien-Canvas reicht unter die Kopfzeile und folgt ihrer gesamten Scrollstrecke. Scrollfortschritt sitzt bündig an der unteren Kante der Kopfleiste. Kopfzeile, Fußleiste, Menü und Schaltflächen nutzen einen lokalen SVG-Filter mit Gauß-Blur und Displacement-Map, der das Canvas-Linienfeld optisch bricht. Die Fußleiste besteht aus einer einzigen Glasfläche und bleibt mobil einzeilig. „Als App installieren“ bleibt ein schlichter Textlink mit Pfeil. Button-Hover verändert keine Position; Footer-Links erhalten keine Hover-Unterstreichung. Der Pause-Button behält seine schlichte Gestaltung.
+- Auf mobilen Geräten nutzt das Linien-Canvas die stabile große Viewport-Höhe (`lvh`). So deckt es den zusätzlichen Bereich bei eingeklappter Browserleiste ab, ohne seine Höhe beim Scrollen fortlaufend zu ändern.
 - „Als App installieren“ bleibt außerhalb des App-Modus sichtbar und erscheint als schlichter Textlink. Wo kein direkter Browser-Installationsdialog verfügbar ist, erklärt ein Hinweis den Weg über das Browsermenü oder das Teilen-Menü.
 - Stränge in räumlicher Nähe ziehen sich bei geringer Dichte an, weichen bei hoher Dichte aus und übernehmen einen Teil der Bewegung ihrer Nachbarn. Ein Raster begrenzt den Rechenaufwand bei großen Bündeln.
 - Die Lichtpunkte und ihre kurzen Spuren folgen der gemessenen Länge der gerundeten Bahnen. Die Federbewegung rechnet in festen Schritten von 1/60 Sekunde, die Wellen auf der Kontur in Schritten von 1/120 Sekunde.

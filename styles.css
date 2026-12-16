@@ -189,6 +189,7 @@ h1 em, h2 em { font-style: normal; color: var(--accent); }
 @media (max-width: 720px) {
   :root { --edge: clamp(17px, 5vw, 28px); --header: 61px; }
 
+  .journey-visual { height: 100vh; height: 100lvh; }
   .site-header { grid-template-columns: minmax(0, 1fr) auto auto; gap: 12px; }
   .main-nav { display: none; }
   .mobile-nav { display: block; position: relative; font-size: 13px; }

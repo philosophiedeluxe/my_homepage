@@ -1,16 +1,16 @@
 'use strict';
 
 const CACHE_PREFIX = 'zero-portfolio-';
-const CACHE_NAME = `${CACHE_PREFIX}v61.42`;
+const CACHE_NAME = `${CACHE_PREFIX}v61.43`;
 const APP_SHELL = [
   './',
   './index.html',
-  './styles.css?v=61.42',
+  './styles.css?v=61.43',
   './typography.js?v=61.41',
   './swarm.js?v=61.41',
   './membrane.js?v=61.41',
   './scene.js?v=61.41',
-  './script.js?v=61.42',
+  './script.js?v=61.43',
   './image/glass-displacement.png',
   './favicon.svg',
   './manifest.webmanifest',
