@@ -6,6 +6,7 @@
   const SAMPLES = 128;
   const MOBILE_STRANDS = 48;
   const MOBILE_SAMPLES = 96;
+  const constantMobileStroke = new URLSearchParams(window.location.search).get('zero-lines') === 'constant';
   const MAX_LINK_SAMPLES = 240;
   const clamp = (x, min = 0, max = 1) => Math.max(min, Math.min(max, x));
   const lerp = (a, b, t) => a + (b - a) * t;
@@ -959,8 +960,9 @@
         thread.addColorStop(.66, rgba(streamColors[(strand + 1) % 3], (.54 + growth * .22 + charge * .12) * lineContrast * textReleaseAlpha));
         thread.addColorStop(1, rgba(color, (.42 + growth * .20) * lineContrast * textReleaseAlpha));
         context.strokeStyle = thread;
+        const strokeEnergy = constantMobileStroke ? 0 : scrollEnergy;
         context.lineWidth = compact
-          ? (primary ? 1.8 + scrollEnergy * .4 : .96 + scrollEnergy * .18) + rimPressure * .11
+          ? (primary ? 1.8 + strokeEnergy * .4 : .96 + strokeEnergy * .18) + rimPressure * .11
           : (primary ? 1.55 + transitionStrength * .18 : .78 + transitionStrength * .12) + rimPressure * .07;
         trace.stroke(context);
 
