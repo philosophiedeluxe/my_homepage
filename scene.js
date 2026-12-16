@@ -960,7 +960,7 @@
         thread.addColorStop(1, rgba(color, (.42 + growth * .20) * lineContrast * textReleaseAlpha));
         context.strokeStyle = thread;
         context.lineWidth = compact
-          ? (primary ? 1.8 : .96) + rimPressure * .11
+          ? (primary ? 1.8 + scrollEnergy * .4 : .96 + scrollEnergy * .18) + rimPressure * .11
           : (primary ? 1.55 + transitionStrength * .18 : .78 + transitionStrength * .12) + rimPressure * .07;
         trace.stroke(context);
 
