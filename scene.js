@@ -481,6 +481,9 @@
     let pixelRatio = 1;
     let maxRatio = 0;
     let slowFrames = 0;
+    let stableTime = 0;
+    let recoveryDelay = 2400;
+    let upgradeAge = 5000;
 
     function sizeBuffer(ratio) {
       pixelRatio = ratio;
@@ -490,13 +493,36 @@
     }
 
     function tuneResolution(state) {
-      // Only back off after sustained misses. Keep the chosen resolution
-      // for this viewport to avoid sharpness oscillating during scrolling.
-      if (pixelRatio <= 1 || state.paused || state.reduced || state.resetMotion) return;
-      slowFrames = Math.max(0, slowFrames + (state.delta > 24 ? 1 : -2));
-      if (slowFrames < 15) return;
+      if (state.paused || state.reduced || state.resetMotion) {
+        stableTime = 0;
+        return;
+      }
+
+      if (state.compact) upgradeAge = Math.min(5000, upgradeAge + state.delta);
+      if (pixelRatio > 1) {
+        slowFrames = Math.max(0, slowFrames + (state.delta > 24 ? 1 : -2));
+      }
+      if (pixelRatio > 1 && slowFrames >= 15) {
+        slowFrames = 0;
+        stableTime = 0;
+        if (state.compact && upgradeAge < 4000) {
+          // A quick relapse after a sharper buffer calls for a longer retry.
+          recoveryDelay = Math.min(14400, recoveryDelay * 2);
+          upgradeAge = 5000;
+        }
+        sizeBuffer(pixelRatio > 1.3 ? 1.25 : 1);
+        return;
+      }
+
+      // Preserve the desktop policy. On mobile, gradually restore detail only
+      // after a sustained run of fast frames, never beyond the viewport cap.
+      if (!state.compact || maxRatio <= pixelRatio) return;
+      stableTime = state.delta <= 20 ? stableTime + state.delta : 0;
+      if (stableTime < recoveryDelay) return;
+      stableTime = 0;
       slowFrames = 0;
-      sizeBuffer(pixelRatio > 1.3 ? 1.25 : 1);
+      upgradeAge = 0;
+      sizeBuffer(pixelRatio < 1.25 ? Math.min(1.25, maxRatio) : maxRatio);
     }
 
     function resize() {
@@ -508,6 +534,9 @@
       width = w;
       height = h;
       slowFrames = 0;
+      stableTime = 0;
+      recoveryDelay = 2400;
+      upgradeAge = 5000;
       membrane.reset();
       swarm?.reset();
       sizeBuffer(ratio);

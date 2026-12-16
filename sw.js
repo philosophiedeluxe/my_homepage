@@ -1,7 +1,7 @@
 'use strict';
 
 const CACHE_PREFIX = 'zero-portfolio-';
-const CACHE_NAME = `${CACHE_PREFIX}v61.43-pwa.3`;
+const CACHE_NAME = `${CACHE_PREFIX}v61.43-pwa.4`;
 const APP_SHELL = [
   './',
   './index.html',
@@ -9,7 +9,7 @@ const APP_SHELL = [
   './typography.js?v=61.41',
   './swarm.js?v=61.41',
   './membrane.js?v=61.41',
-  './scene.js?v=61.41',
+  './scene.js?v=61.43-mobile.1',
   './script.js?v=61.43-pwa.2',
   './favicon.svg?v=zero-o',
   './manifest.webmanifest',
