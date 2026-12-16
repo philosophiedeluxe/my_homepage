@@ -1,7 +1,7 @@
 'use strict';
 
 const CACHE_PREFIX = 'zero-portfolio-';
-const CACHE_NAME = `${CACHE_PREFIX}v61.43`;
+const CACHE_NAME = `${CACHE_PREFIX}v61.43-pwa.1`;
 const APP_SHELL = [
   './',
   './index.html',
