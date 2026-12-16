@@ -13,14 +13,38 @@
   <link rel="icon" href="./favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="./image/pwa/apple-touch-icon.png">
   <link rel="manifest" href="./manifest.webmanifest">
-  <link rel="stylesheet" href="./styles.css?v=61.11">
-  <script src="./typography.js?v=61.11" defer></script>
-  <script src="./swarm.js?v=61.11" defer></script>
-  <script src="./membrane.js?v=61.11" defer></script>
-  <script src="./scene.js?v=61.11" defer></script>
-  <script src="./script.js?v=61.11" defer></script>
+  <link rel="stylesheet" href="./styles.css?v=61.42">
+  <script src="./typography.js?v=61.41" defer></script>
+  <script src="./swarm.js?v=61.41" defer></script>
+  <script src="./membrane.js?v=61.41" defer></script>
+  <script src="./scene.js?v=61.41" defer></script>
+  <script src="./script.js?v=61.42" defer></script>
 </head>
 <body>
+  <svg class="glass-defs" aria-hidden="true" focusable="false">
+    <defs>
+      <filter id="glass" x="-50%" y="-50%" width="200%" height="200%" primitiveUnits="objectBoundingBox">
+        <feImage class="glass-displacement-map" x="-50%" y="-50%" width="200%" height="200%" preserveAspectRatio="none" result="map"></feImage>
+        <feGaussianBlur in="SourceGraphic" stdDeviation="0.02" result="blur"></feGaussianBlur>
+        <feDisplacementMap id="disp" in="blur" in2="map" scale="0.8" xChannelSelector="R" yChannelSelector="G"></feDisplacementMap>
+      </filter>
+      <filter id="glass-bar" x="-50%" y="-50%" width="200%" height="200%" primitiveUnits="objectBoundingBox">
+        <feImage class="glass-displacement-map" x="-50%" y="-50%" width="200%" height="200%" preserveAspectRatio="none" result="map"></feImage>
+        <feGaussianBlur in="SourceGraphic" stdDeviation="0.006" result="blur"></feGaussianBlur>
+        <feDisplacementMap in="blur" in2="map" scale="0.035" xChannelSelector="R" yChannelSelector="G"></feDisplacementMap>
+      </filter>
+      <filter id="glass-row" x="-50%" y="-50%" width="200%" height="200%" primitiveUnits="objectBoundingBox">
+        <feImage class="glass-displacement-map" x="-50%" y="-50%" width="200%" height="200%" preserveAspectRatio="none" result="map"></feImage>
+        <feGaussianBlur in="SourceGraphic" stdDeviation="0.01" result="blur"></feGaussianBlur>
+        <feDisplacementMap in="blur" in2="map" scale="0.08" xChannelSelector="R" yChannelSelector="G"></feDisplacementMap>
+      </filter>
+      <filter id="glass-menu" x="-50%" y="-50%" width="200%" height="200%" primitiveUnits="objectBoundingBox">
+        <feImage class="glass-displacement-map" x="-50%" y="-50%" width="200%" height="200%" preserveAspectRatio="none" result="map"></feImage>
+        <feGaussianBlur in="SourceGraphic" stdDeviation="0.015" result="blur"></feGaussianBlur>
+        <feDisplacementMap in="blur" in2="map" scale="0.25" xChannelSelector="R" yChannelSelector="G"></feDisplacementMap>
+      </filter>
+    </defs>
+  </svg>
   <a class="skip" href="#main">Zum Inhalt springen</a>
   <header class="site-header">
     <a class="brand" href="#top" aria-label="Phil Kirchner · zum Anfang">
@@ -35,7 +59,8 @@
     </nav>
     <details class="mobile-nav">
       <summary>Menü</summary>
-      <nav aria-label="Mobile Hauptnavigation">
+      <nav aria-label="Mobile Hauptnavigation" popover="manual">
+        <span class="mobile-nav-heading" aria-hidden="true">Direkt zu</span>
         <a href="#profil">Profil</a>
         <a href="#projekte">Arbeitsfelder</a>
         <a href="#arbeitsweise">Laufbahn</a>
@@ -48,15 +73,14 @@
     </div>
   </header>
 
-  <main id="main" tabindex="-1">
-    <div class="journey">
-      <div class="journey-visual" aria-hidden="true"><canvas id="scene"></canvas></div>
+  <div class="journey">
+    <div class="journey-visual" aria-hidden="true"><canvas id="scene"></canvas></div>
 
-      <div class="story">
+      <main id="main" class="story" tabindex="-1">
         <section class="chapter intro" id="top" aria-labelledby="hero-title">
           <div class="chapter-inner">
             <p class="identity"><span></span>Softwareentwickler · Freising</p>
-            <h1 id="hero-title">Software für<br>echte <em>Abläufe.</em><span class="chapter-junction" aria-hidden="true"></span></h1>
+            <h1 id="hero-title">Software für<br><span class="heading-end">echte <em>Abläufe.</em><span class="chapter-junction" aria-hidden="true"></span></span></h1>
             <p class="lead">Ich verbinde Oracle APEX, PL/SQL, JavaScript und Java mit Erfahrung aus operativen Prozessen.</p>
             <div class="actions">
               <a class="button" href="#profil">Profil entdecken <span aria-hidden="true">↓</span></a>
@@ -68,7 +92,7 @@
 
         <section class="chapter" id="profil" aria-labelledby="profile-title">
           <div class="chapter-inner">
-            <h2 id="profile-title" data-build>Ich denke Software nicht nur <em>vom Code aus.</em><span class="chapter-junction" aria-hidden="true"></span></h2>
+            <h2 id="profile-title" data-build>Ich denke Software nicht nur <span class="heading-end"><em>vom Code aus.</em><span class="chapter-junction" aria-hidden="true"></span></span></h2>
             <p class="lead" data-build>Bevor ich in die IT gewechselt bin, habe ich in Gastronomie, Einkauf und Prozessverantwortung gearbeitet. Ich kenne Übergaben, Prioritäten, Lieferketten und den Druck im laufenden Betrieb. Heute nutze ich diese Sicht, um Anwendungen zu entwickeln, die Abläufe verständlich machen und Menschen im Arbeitsfluss entlasten.</p>
             <dl class="focus-list">
               <div data-build><dt>Business Apps</dt><dd>Oberflächen, Datenmodelle, Validierungen und Workflows nah am operativen Alltag.</dd></div>
@@ -81,7 +105,7 @@
 
         <section class="chapter" id="projekte" aria-labelledby="project-title">
           <div class="chapter-inner">
-            <h2 id="project-title" data-build>Anwendungen, Daten und <em>Lieferfähigkeit.</em><span class="chapter-junction" aria-hidden="true"></span></h2>
+            <h2 id="project-title" data-build>Anwendungen, Daten und <span class="heading-end"><em>Lieferfähigkeit.</em><span class="chapter-junction" aria-hidden="true"></span></span></h2>
             <p class="lead" data-build>Meine bisherigen Arbeiten bewegen sich zwischen Oracle-nahen Business Apps, Java- und SQL-Anwendungen sowie modernen Weboberflächen.</p>
             <div class="work-list" aria-label="Arbeitsfelder">
               <article class="work-entry" data-build>
@@ -114,7 +138,7 @@
 
         <section class="chapter" id="arbeitsweise" aria-labelledby="method-title">
           <div class="chapter-inner">
-            <h2 id="method-title" data-build>Ein Weg aus Praxis, Verantwortung und <em>Software.</em><span class="chapter-junction" aria-hidden="true"></span></h2>
+            <h2 id="method-title" data-build>Ein Weg aus Praxis, Verantwortung und <span class="heading-end"><em>Software.</em><span class="chapter-junction" aria-hidden="true"></span></span></h2>
             <p class="lead" data-build>Mein beruflicher Weg begann im laufenden Betrieb und führte über Einkauf, Ausbildung und Projektarbeit in die Softwareentwicklung. Diese Stationen sind heute Teil meiner Arbeitsweise.</p>
             <ol class="method-list career-timeline" id="career-timeline" aria-label="Beruflicher Werdegang">
               <li data-build>
@@ -144,7 +168,7 @@
 
         <section class="chapter" id="system" aria-labelledby="skill-title">
           <div class="chapter-inner">
-            <h2 id="skill-title" data-build>Technik, Methoden und <em>Erfahrung.</em><span class="chapter-junction" aria-hidden="true"></span></h2>
+            <h2 id="skill-title" data-build>Technik, Methoden und <span class="heading-end"><em>Erfahrung.</em><span class="chapter-junction" aria-hidden="true"></span></span></h2>
             <p class="lead" data-build>Mein Schwerpunkt liegt auf Business-Software, die Prozesse, Daten und Oberfläche im Alltag zusammenbringt. Wähle eine Kompetenz, um ihren Platz im Netzwerk hervorzuheben.</p>
             <div class="skill-options" role="group" aria-label="Kompetenz auswählen" data-build>
               <button type="button" data-skill="0" aria-pressed="true">Oracle APEX</button>
@@ -173,7 +197,7 @@
 
         <section class="chapter contact" id="kontakt" aria-labelledby="contact-title">
           <div class="chapter-inner">
-            <h2 id="contact-title" data-build>Software, die im Betrieb <em>trägt.</em><span class="chapter-junction" aria-hidden="true"></span></h2>
+            <h2 id="contact-title" data-build>Software, die im Betrieb <span class="heading-end"><em>trägt.</em><span class="chapter-junction" aria-hidden="true"></span></span></h2>
             <p class="lead" data-build>Ich freue mich über fachlichen Austausch und passende Aufgaben rund um Business-Anwendungen, Datenqualität, REST-Integrationen und Prozessdigitalisierung.</p>
             <a class="button" data-build href="mailto:phil.kirchner.999@googlemail.com?subject=Kontakt%20zu%20Phil%20Kirchner">E-Mail schreiben <span aria-hidden="true">↗</span></a>
             <div class="actions" data-build>
@@ -182,13 +206,17 @@
             </div>
           </div>
         </section>
-      </div>
-    </div>
-  </main>
-  <footer>
-    <span>© 2026 Phil Kirchner</span>
-    <button class="text-link install-control" id="install-app" type="button" hidden>Als App installieren <span aria-hidden="true">↓</span></button>
-    <a class="text-link" href="#top">Zum Anfang <span aria-hidden="true">↑</span></a>
-  </footer>
+      </main>
+      <footer class="site-footer">
+        <span>© 2026 Phil Kirchner</span>
+        <a class="text-link install-control" id="install-app" href="#install-help" aria-controls="install-help">Als App installieren <span aria-hidden="true">↓</span></a>
+        <a class="text-link" href="#top">Zum Anfang <span aria-hidden="true">↑</span></a>
+      </footer>
+  </div>
+  <dialog class="install-help" id="install-help" aria-labelledby="install-help-title" aria-describedby="install-help-copy">
+    <h2 id="install-help-title">Als App installieren</h2>
+    <p id="install-help-copy"></p>
+    <form method="dialog"><button class="button" type="submit">Schließen</button></form>
+  </dialog>
 </body>
 </html>

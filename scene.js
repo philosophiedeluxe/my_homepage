@@ -689,7 +689,10 @@
       );
       // Keep the outlet as one broad current. Letting it expand almost the
       // full viewport height turns the fibres into long radial spokes.
-      const outputSpread = Math.min(height * (.12 + growth * .32), availableExitSpread);
+      // Give the first viewport a visible field beyond the text opening.
+      // The wider outlet adds fibres around the hero without widening its
+      // readability aperture or turning the current into radial spokes.
+      const outputSpread = Math.min(height * (.32 + growth * .22), availableExitSpread);
       const exitCenter = clamp(
         desiredExitCenter,
         exitMargin + outputSpread * .5,

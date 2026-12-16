@@ -18,7 +18,9 @@
   const skillDetail = document.querySelector('#skill-detail');
   const careerDetail = document.querySelector('#career-detail');
   const careerTimeline = document.querySelector('#career-timeline');
-  const installButton = document.querySelector('#install-app');
+  const installLink = document.querySelector('#install-app');
+  const installHelp = document.querySelector('#install-help');
+  const installHelpCopy = document.querySelector('#install-help-copy');
   const themes = [
     { paper: [9, 13, 24], field: [18, 30, 53], accent: [154, 232, 255] },
     { paper: [18, 12, 31], field: [43, 25, 67], accent: [202, 173, 255] },
@@ -89,27 +91,38 @@
   };
   const clearanceLead = .42;
 
-  if (installButton) {
-    let installPrompt = null;
-    installButton.hidden = typeof navigator.install !== 'function';
-    window.addEventListener('beforeinstallprompt', event => {
+  const glassMaps = [...document.querySelectorAll('.glass-displacement-map')];
+  if (glassMaps.length) {
+    fetch('./image/glass-displacement.png')
+      .then(response => {
+        if (!response.ok) throw new Error('Die Glass-Displacement-Map konnte nicht geladen werden.');
+        return response.blob();
+      })
+      .then(blob => {
+        const objectUrl = URL.createObjectURL(blob);
+        glassMaps.forEach(map => map.setAttribute('href', objectUrl));
+        root.classList.add('glass-map-ready');
+      })
+      .catch(() => root.classList.remove('glass-map-ready'));
+  }
+
+  if (installLink) {
+    const showInstallHelp = () => {
+      if (!installHelp || !installHelpCopy) return;
+      const userAgent = navigator.userAgent;
+      const isAppleMobile = /iPhone|iPad|iPod/i.test(userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+      const isSafari = /Safari/i.test(userAgent) && !/Chrome|Chromium|CriOS|Edg/i.test(userAgent);
+      installHelpCopy.textContent = isAppleMobile
+        ? 'Öffne in Safari das Teilen-Menü und wähle „Zum Home-Bildschirm“. Danach kannst du die Seite wie eine App starten.'
+        : isSafari
+          ? 'Wähle in Safari im Menü „Ablage“ den Punkt „Zum Dock hinzufügen“.'
+          : 'Öffne das Browsermenü und wähle „Installieren“ oder „App installieren“. Auf Mobilgeräten heißt der Eintrag häufig „Zum Startbildschirm hinzufügen“. Fehlt diese Option, öffne die Seite in einem Browser mit App-Installation.';
+      installHelp.showModal();
+    };
+    installLink.addEventListener('click', event => {
       event.preventDefault();
-      installPrompt = event;
-      installButton.hidden = false;
+      showInstallHelp();
     });
-    installButton.addEventListener('click', async () => {
-      if (typeof navigator.install === 'function') {
-        await navigator.install();
-        return;
-      }
-      if (!installPrompt) return;
-      const prompt = installPrompt;
-      installPrompt = null;
-      await prompt.prompt();
-      const choice = await prompt.userChoice;
-      installButton.hidden = choice.outcome === 'accepted';
-    });
-    window.addEventListener('appinstalled', () => { installButton.hidden = true; });
   }
 
   if ('serviceWorker' in navigator) {
@@ -173,6 +186,15 @@
     button.addEventListener('blur', () => setHoverTarget(null));
   });
   chapters.forEach(chapter => { chapter.tabIndex = -1; });
+  const mobileMenuPanel = mobileMenu.querySelector('nav[popover]');
+  if (mobileMenuPanel && typeof mobileMenuPanel.showPopover === 'function') {
+    mobileMenu.addEventListener('toggle', () => {
+      if (mobileMenu.open && !mobileMenuPanel.matches(':popover-open')) mobileMenuPanel.showPopover();
+      if (!mobileMenu.open && mobileMenuPanel.matches(':popover-open')) mobileMenuPanel.hidePopover();
+    });
+  } else {
+    mobileMenuPanel?.removeAttribute('popover');
+  }
   mobileMenu.addEventListener('click', event => {
     if (event.target.closest('a')) mobileMenu.open = false;
   });
@@ -343,9 +365,18 @@
       // around the content block instead of tracing individual text rows.
       return [boxOf(element)];
     }
-    introGeometry = [...chapters[0].querySelectorAll('.chapter-inner > *')].flatMap(textBoxes);
+    const introBlocks = [...chapters[0].querySelectorAll('.chapter-inner > *')].flatMap(textBoxes);
     const cue = boxOf(chapters[0].querySelector(compact.matches ? '.scroll-cue-copy--mobile' : '.scroll-cue-copy--desktop'));
-    introGeometry.push({ ...cue, cue: true });
+    const introParts = [...introBlocks, { ...cue, cue: true }];
+    const introLeft = Math.min(...introParts.map(box => box.left));
+    const introTop = Math.min(...introParts.map(box => box.top));
+    const introRight = Math.max(...introParts.map(box => box.left + box.width));
+    const introBottom = Math.max(...introParts.map(box => box.top + box.height));
+    // Keep the scroll cue inside the same opening as the hero copy.
+    introGeometry = [{
+      left: introLeft, top: introTop, width: introRight - introLeft,
+      height: introBottom - introTop, cue: true
+    }];
     layout[0].exit = cue.top + cue.height;
     buildGeometry = buildItems.map(element => {
       const bounds = boxOf(element);

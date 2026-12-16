@@ -24,7 +24,7 @@
         ? 0
         : (state.time || 0) * .001;
 
-      const mergeGap = compact ? 14 : 18;
+      const mergeGap = compact ? 96 : 18;
       const merged = [];
       for (const box of apertures || []) {
         if (box.clearance <= .005) continue;
@@ -40,7 +40,7 @@
           mergedAgain = false;
           for (let i = merged.length - 1; i >= 0; i--) {
             const other = merged[i];
-            const close = other.chapter === area.chapter &&
+            const close = (compact || other.chapter === area.chapter) &&
               other.left <= area.right + mergeGap && other.right >= area.left - mergeGap &&
               other.top <= area.bottom + mergeGap && other.bottom >= area.top - mergeGap;
             if (!close) continue;
@@ -64,7 +64,7 @@
         const baseY = halfHeight + gap;
         // Fit a soft oval around the full block, including its corners and
         // reading margin. Nearby elements stay one connected opening.
-        const fit = Math.max(1, norm(halfWidth / baseX, halfHeight / baseY) * 1.06);
+        const fit = Math.max(1, norm(halfWidth / baseX, halfHeight / baseY) * 1.06) * .95;
         return {
           cx: (area.left + area.right) * .5,
           cy: (area.top + area.bottom) * .5,
@@ -108,7 +108,7 @@
       const angle = Math.atan2(chosenV, chosenU);
       const phase = chosen.cx * .006 + chosen.cy * .008;
       const ripple = Math.sin(time * 1.08 + angle * 2.6 + phase) * .009;
-      const target = 1.045 + lane * .014 + ripple;
+      const target = (compact ? 1.13 : 1.045) + lane * (compact ? .01 : .014) + ripple;
       const influence = smooth((1.48 - chosenRadius) / .48) * authority;
 
       let u = chosenU, v = chosenV;
@@ -153,7 +153,9 @@
       let chosen = null;
       let chosenDepth = Infinity;
       let chosenStartU = 0, chosenStartV = 0, chosenEndU = 0, chosenEndV = 0;
-      const threshold = 1.035;
+      // Reprojected mobile strands can sit slightly inside the nominal edge.
+      // Catch those chords on compact screens while preserving desktop flow.
+      const threshold = compact ? 1.0 : 1.035;
 
       for (const area of areas) {
         if (area.clearance < .72) continue;
@@ -188,7 +190,7 @@
 
       // The shortest rounded arc prevents a chord from cutting through the
       // clear field. A small wave keeps neighboring strands from stacking.
-      const base = Math.max(1.08, 1.045 + chosen.clearance * .04);
+      const base = compact ? 1.15 : Math.max(1.08, 1.045 + chosen.clearance * .04);
       const distance = Math.max(chosen.rx, chosen.ry) * Math.abs(turn);
       const steps = Math.max(2, Math.ceil(distance / 14));
       const phase = chosen.cx * .006 + chosen.cy * .008 + seed * .31;
