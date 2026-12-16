@@ -1,6 +1,18 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 34 34" fill="none">
-  <rect width="34" height="34" rx="6" fill="#21132f"/>
-  <circle cx="17" cy="17" r="12.5" stroke="#e7c2ff" stroke-width="1.5"/>
-  <ellipse cx="17" cy="17" rx="8" ry="3" transform="rotate(-45 17 17)" stroke="#ff9aba" stroke-width="1.5"/>
-  <ellipse cx="17" cy="17" rx="8" ry="3" transform="rotate(45 17 17)" stroke="#a392ff" stroke-width="1.5"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <defs>
+    <linearGradient id="background" x2="100%" y2="100%" gradientUnits="objectBoundingBox">
+      <stop stop-color="#16122e"/>
+      <stop offset="1" stop-color="#29152f"/>
+    </linearGradient>
+    <linearGradient id="mark" x1="13" y1="42" x2="51" y2="22" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#a392ff"/>
+      <stop offset=".53" stop-color="#e7c2ff"/>
+      <stop offset="1" stop-color="#ff9aba"/>
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="12" fill="url(#background)"/>
+  <g fill="none" stroke="url(#mark)" stroke-width="4.6" stroke-linecap="round">
+    <ellipse cx="32" cy="32" rx="15.6" ry="17.4"/>
+    <path d="M17 51 47 13"/>
+  </g>
 </svg>
