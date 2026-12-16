@@ -91,20 +91,7 @@
   };
   const clearanceLead = .42;
 
-  const glassMaps = [...document.querySelectorAll('.glass-displacement-map')];
-  if (glassMaps.length) {
-    fetch('./image/glass-displacement.png')
-      .then(response => {
-        if (!response.ok) throw new Error('Die Glass-Displacement-Map konnte nicht geladen werden.');
-        return response.blob();
-      })
-      .then(blob => {
-        const objectUrl = URL.createObjectURL(blob);
-        glassMaps.forEach(map => map.setAttribute('href', objectUrl));
-        root.classList.add('glass-map-ready');
-      })
-      .catch(() => root.classList.remove('glass-map-ready'));
-  }
+  // SVG backdrop displacement is paused. The default glass styling stays active.
 
   if (installLink) {
     const showInstallHelp = () => {
